@@ -1,0 +1,7 @@
+cd backend || exit 1
+
+echo "Running TypeScript typecheck..."
+npm run typecheck || exit 1
+
+echo "Running unit tests..."
+npm run test:unit || exit 1
