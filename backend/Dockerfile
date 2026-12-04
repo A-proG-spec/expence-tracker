@@ -1,12 +1,11 @@
+# Stage 1: Install all dependencies for building and migrations
 FROM node:24-bookworm-slim AS deps
 
 WORKDIR /app
 
-ENV NODE_ENV=production
-
 COPY package*.json ./
 
-RUN npm ci --omit=dev
+RUN HUSKY=0 npm ci
 
 # Stage 2: Generate Prisma Client and compile TypeScript
 FROM deps AS build
@@ -16,15 +15,13 @@ COPY prisma.config.ts ./
 COPY tsconfig.json ./
 COPY src ./src
 
-# Prisma 7 config expects DATABASE_URL during generation
 ENV DATABASE_URL="postgresql://expense_user:local_dev_password@localhost:5432/expense_tracker?schema=public"
 
 RUN npx prisma generate
 RUN npm run build
 
 
-# Stage 3: Prepare a migration image
-# Keeps Prisma CLI available for running migrations
+# Stage 3: Migration image
 FROM deps AS migrate
 
 COPY prisma ./prisma
@@ -39,6 +36,8 @@ CMD ["npx", "prisma", "migrate", "deploy"]
 FROM node:24-bookworm-slim AS prod-deps
 
 WORKDIR /app
+
+ENV NODE_ENV=production
 
 COPY package*.json ./
 
