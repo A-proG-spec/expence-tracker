@@ -4,6 +4,8 @@ import cors from "cors";
 
 import authRoutes from "./modules/auth/auth.routes.js";
 import transactionRoutes from "./modules/transactions/transaction.routes.js";
+import userRoutes from "./modules/users/user.routes.js";
+import { notFoundHandler, errorHandler } from "./middleware/error.middleware.js";
 
 const app = express();
 
@@ -24,5 +26,9 @@ app.get("/api/health", (_req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/transactions", transactionRoutes);
+app.use("/api/users", userRoutes);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 export default app;
