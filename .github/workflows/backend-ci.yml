@@ -1,8 +1,9 @@
-
 name: Backend CI
 
-"on":
+on:
   push:
+    branches:
+      - main
   pull_request:
     branches:
       - main
@@ -14,9 +15,8 @@ jobs:
   backend-ci:
     name: backend-ci
     runs-on: ubuntu-latest
-  env:
-    HUSKY: 0
-    
+    env:
+      HUSKY: 0
     defaults:
       run:
         working-directory: backend
