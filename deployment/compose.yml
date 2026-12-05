@@ -19,7 +19,7 @@ services:
       retries: 5
 
   migrate:
-    image: ghcr.io/a-prog-spec/expence-tracker-backend:migrate
+    image: ghcr.io/a-prog-spec/expence-tracker-backend:${MIGRATION_IMAGE_TAG:?MIGRATION_IMAGE_TAG is required}
     pull_policy: always
     restart: "no"
 
@@ -34,7 +34,7 @@ services:
         condition: service_healthy
 
   backend:
-    image: ghcr.io/a-prog-spec/expence-tracker-backend:latest
+    image: ghcr.io/a-prog-spec/expence-tracker-backend:${BACKEND_IMAGE_TAG:?BACKEND_IMAGE_TAG is required}
     pull_policy: always
     restart: unless-stopped
 
