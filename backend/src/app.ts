@@ -1,6 +1,7 @@
 
 import express from "express";
 import cors from "cors";
+import { prisma } from "./config/database.js";
 
 import authRoutes from "./modules/auth/auth.routes.js";
 import transactionRoutes from "./modules/transactions/transaction.routes.js";
@@ -22,6 +23,21 @@ app.get("/api/health", (_req, res) => {
     success: true,
     message: "Expense Tracker API is running",
   });
+});
+app.get("/ready", async (_req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+
+    res.status(200).json({
+      status: "ready",
+      database: "connected",
+    });
+  } catch {
+    res.status(503).json({
+      status: "not_ready",
+      database: "unavailable",
+    });
+  }
 });
 
 app.use("/api/auth", authRoutes);
